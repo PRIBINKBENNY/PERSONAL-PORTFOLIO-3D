@@ -1,0 +1,83 @@
+.App { min-height: 100vh; background: #03060b; color: #d7ecf5; position: relative; }
+
+.canvas-fixed {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.content-layer {
+  position: relative;
+  z-index: 10;
+}
+
+/* Section base */
+.scene {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.scene-inner {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 7rem 2rem;
+}
+
+@media (min-width: 768px) {
+  .scene-inner { padding: 8rem 3rem; }
+}
+
+/* Holographic chip */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid rgba(34,211,238,0.28);
+  background: rgba(8,40,52,0.35);
+  color: #9ee9f5;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Data card */
+.card-holo {
+  position: relative;
+  background: linear-gradient(180deg, rgba(9,22,35,0.72), rgba(3,10,18,0.72));
+  border: 1px solid rgba(34,211,238,0.18);
+  border-radius: 14px;
+  padding: 1.5rem;
+  transition: border-color .3s ease, transform .3s ease, box-shadow .3s ease;
+}
+.card-holo:hover {
+  border-color: rgba(34,211,238,0.55);
+  transform: translateY(-2px);
+  box-shadow: 0 20px 60px -20px rgba(34,211,238,0.35);
+}
+
+/* Tiny label */
+.eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  font-size: 11px;
+  color: #60cde2;
+}
+
+/* HUD overlay position */
+.hud-corners { position: fixed; inset: 0; pointer-events: none; z-index: 25; }
+
+/* Reveal animation helper */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal.in { opacity: 1; transform: translateY(0); }
